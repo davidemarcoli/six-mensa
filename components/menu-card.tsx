@@ -48,7 +48,7 @@ export default function GenericMenuCard({ menu, className, featured }: GenericMe
             </CardHeader>
             <CardContent>
                 {menu.menues.map((item, index) => (
-                    <div key={item.title} className={index !== 0 ? 'mt-4' : ''}>
+                    <div key={`${index}-${item.title}`} className={index !== 0 ? 'mt-4' : ''}>
                         <div className="flex items-center gap-4">
                             <b className={'underline'}>{item.type}</b>
                             <span className="text-xs">

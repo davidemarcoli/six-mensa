@@ -26,8 +26,11 @@ export default function MenuPage({pageType, language, displayFeaturedMenu}: Comb
             localStorage.setItem('hoverAlertShown', 'true');
         }
 
+        let ignore = false;
+
         const fetchData = async () => {
             const fetchedMenuData = await fetch(apiPath).then((response) => response.json());
+            if (ignore) return;
             if (displayFeaturedMenu) {
                 const updatedMenuData = handleFeaturedMenu(fetchedMenuData);
                 setMenuData(updatedMenuData);
@@ -38,6 +41,10 @@ export default function MenuPage({pageType, language, displayFeaturedMenu}: Comb
         };
 
         fetchData().catch(console.error);
+
+        return () => {
+            ignore = true;
+        };
     }, [pageType, displayFeaturedMenu, language, apiPath]);
 
     if (menuData.length === 0) return (
