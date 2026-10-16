@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { AppDownloadPopup } from "@/components/app-download-popup";
 import useStore from "@/lib/store";
 
-const POPUP_SEEN_KEY = "app-download-popup-seen-v1";
+const POPUP_SEEN_KEY = "app-download-popup-seen-v2";
 
 export function AppBanner() {
     const { color } = useStore();
@@ -51,7 +51,7 @@ export function AppBanner() {
                             </span>{" "}
                             <span className="hidden sm:inline">
                                 Today&apos;s menu on your home screen, both restaurants side by side, and an optional
-                                notification in the morning. Android is coming soon.{" "}
+                                notification in the morning. Available for iOS and Android.{" "}
                             </span>
                         </p>
 

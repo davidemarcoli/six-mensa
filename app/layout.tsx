@@ -38,7 +38,7 @@ export const metadata: Metadata = {
                 url: '/app-store/link-card-1200x628.png',
                 width: 1200,
                 height: 628,
-                alt: 'SIX Mensa app now on the App Store',
+                alt: 'SIX Mensa app now on the App Store and Google Play',
             },
         ],
     },

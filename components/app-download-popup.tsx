@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { QRCodeSVG } from "qrcode.react";
-import { QrCode, Smartphone } from "lucide-react";
+import { QrCode } from "lucide-react";
 import {
     Dialog,
     DialogContent,
@@ -12,7 +12,26 @@ import {
     DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { APP_STORE_URL } from "@/lib/app-store";
+import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/app-store";
+
+const STORES = [
+    {
+        name: "the App Store",
+        platform: "iPhone",
+        url: APP_STORE_URL,
+        badge: "/download-on-the-app-store.svg",
+        badgeAlt: "Download on the App Store",
+        event: "app-popup-download",
+    },
+    {
+        name: "Google Play",
+        platform: "Android",
+        url: PLAY_STORE_URL,
+        badge: "/get-it-on-google-play.png",
+        badgeAlt: "Get it on Google Play",
+        event: "app-popup-download-android",
+    },
+];
 
 interface AppDownloadPopupProps {
     open: boolean;
@@ -44,48 +63,49 @@ export function AppDownloadPopup({ open, onOpenChange }: AppDownloadPopupProps) 
                 </DialogHeader>
 
                 <div className="flex flex-col items-center gap-4">
-                    <div className="hidden flex-col items-center gap-2 sm:flex">
-                        <div className="rounded-xl bg-white p-3 shadow-sm ring-1 ring-border">
-                            <QRCodeSVG
-                                value={APP_STORE_URL}
-                                size={208}
-                                level="M"
-                                fgColor="#18181b"
-                                bgColor="#ffffff"
-                                marginSize={0}
-                                title="SIX Mensa on the App Store"
-                                aria-label="QR code linking to the SIX Mensa app on the App Store"
-                            />
-                        </div>
-                        <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                            <QrCode className="h-3.5 w-3.5" aria-hidden="true" />
-                            Scan with your phone camera to install
-                        </p>
+                    <div className="hidden w-full grid-cols-2 gap-4 sm:grid">
+                        {STORES.map((store) => (
+                            <div key={store.name} className="flex flex-col items-center gap-2">
+                                <div className="rounded-xl bg-white p-3 shadow-sm ring-1 ring-border">
+                                    <QRCodeSVG
+                                        value={store.url}
+                                        size={144}
+                                        level="M"
+                                        fgColor="#18181b"
+                                        bgColor="#ffffff"
+                                        marginSize={0}
+                                        title={`SIX Mensa on ${store.name}`}
+                                        aria-label={`QR code linking to the SIX Mensa app on ${store.name}`}
+                                    />
+                                </div>
+                                <p className="text-xs font-medium text-muted-foreground">{store.platform}</p>
+                            </div>
+                        ))}
                     </div>
+                    <p className="hidden items-center gap-1.5 text-xs text-muted-foreground sm:flex">
+                        <QrCode className="h-3.5 w-3.5" aria-hidden="true" />
+                        Scan with your phone camera to install
+                    </p>
 
                     <p className="text-sm text-muted-foreground sm:hidden">
                         You&apos;re on your phone &mdash; tap below to install.
                     </p>
 
-                    <a
-                        href={APP_STORE_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="rounded-md transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                        data-umami-event="app-popup-download"
-                    >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                            src="/download-on-the-app-store.svg"
-                            alt="Download on the App Store"
-                            className="h-12 w-auto"
-                        />
-                    </a>
-
-                    <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                        <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
-                        Android app coming soon
-                    </p>
+                    <div className="flex flex-wrap items-center justify-center gap-3">
+                        {STORES.map((store) => (
+                            <a
+                                key={store.name}
+                                href={store.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="rounded-md transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                                data-umami-event={store.event}
+                            >
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img src={store.badge} alt={store.badgeAlt} className="h-12 w-auto" />
+                            </a>
+                        ))}
+                    </div>
 
                     <Button
                         variant="ghost"
