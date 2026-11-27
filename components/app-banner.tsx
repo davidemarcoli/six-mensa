@@ -7,11 +7,20 @@ import { AppDownloadPopup } from "@/components/app-download-popup";
 import useStore from "@/lib/store";
 
 const POPUP_SEEN_KEY = "app-download-popup-seen-v2";
+const BANNER_DISMISSED_KEY = "app-banner-dismissed";
 
 export function AppBanner() {
     const { color } = useStore();
-    const [visible, setVisible] = React.useState(true);
+    const [visible, setVisible] = React.useState(false);
     const [popupOpen, setPopupOpen] = React.useState(false);
+
+    React.useEffect(() => {
+        try {
+            setVisible(localStorage.getItem(BANNER_DISMISSED_KEY) !== "true");
+        } catch {
+            setVisible(true);
+        }
+    }, []);
 
     React.useEffect(() => {
         let seen = false;
@@ -36,6 +45,11 @@ export function AppBanner() {
 
     function dismiss() {
         setVisible(false);
+        try {
+            localStorage.setItem(BANNER_DISMISSED_KEY, "true");
+        } catch {
+            // ignore
+        }
     }
 
     return (
